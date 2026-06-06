@@ -1,0 +1,1045 @@
+ <!DOCTYPE html>
+  <html lang="pt-BR">                                                                                                                                                                                                                          <head>
+    <meta charset="UTF-8">                                                                                                                                                                                                                       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveFlix Motors</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #080808;
+        color: #ffffff;
+      }
+
+      header {
+        width: 100%;
+        padding: 20px 50px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(to bottom, #000000, rgba(0,0,0,0.75));
+      }
+
+      .logo {
+        color: #e50914;
+        font-size: 34px;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+
+      nav a {
+        color: #ffffff;
+        text-decoration: none;
+        margin-left: 24px;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      nav a:hover {
+        color: #e50914;
+      }
+
+      .hero {
+        min-height: 100vh;
+        padding: 150px 60px 70px;
+        display: flex;
+        align-items: center;
+        background:
+          linear-gradient(to right, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.4)),
+          url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7');
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-content {
+        max-width: 680px;
+      }
+
+      .tag {
+        color: #e50914;
+        font-size: 17px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .hero h1 {
+        font-size: 68px;
+        line-height: 1.05;
+        margin-bottom: 22px;
+      }
+
+      .hero p {
+        color: #dddddd;
+        font-size: 20px;
+        line-height: 1.5;
+        margin-bottom: 30px;
+      }
+
+      .hero-info {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .hero-info span {
+        background-color: rgba(255,255,255,0.12);
+        padding: 8px 13px;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        transition: transform 0.3s, background 0.3s;
+      }
+
+      .btn:hover {
+        transform: scale(1.04);
+      }
+
+      .btn-red {
+        background-color: #e50914;
+        color: #ffffff;
+      }
+
+      .btn-red:hover {
+        background-color: #b20710;
+      }
+
+      .btn-gray {
+        background-color: rgba(255,255,255,0.25);
+        color: #ffffff;
+      }
+
+      .btn-gray:hover {
+        background-color: rgba(255,255,255,0.4);
+      }
+
+      .stats {
+        padding: 35px 50px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        background-color: #111111;
+      }
+
+      .stat-card {
+        background-color: #181818;
+        padding: 25px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .stat-card h3 {
+        color: #e50914;
+        font-size: 34px;
+        margin-bottom: 8px;
+      }
+
+      .stat-card p {
+        color: #bbbbbb;
+      }
+
+      .section {
+        padding: 50px;
+      }
+
+      .section-title {
+        font-size: 32px;
+        margin-bottom: 25px;
+      }
+
+      .car-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+
+      .car-card {
+        background-color: #181818;
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.3s, background 0.3s;
+      }
+
+      .car-card:hover {
+        transform: scale(1.03);
+        background-color: #242424;
+      }
+
+      .car-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background-color: #e50914;
+        color: white;
+        padding: 5px 9px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        z-index: 2;
+      }
+
+      .car-image {
+        height: 220px;
+        overflow: hidden;
+      }
+
+      .car-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .car-info {
+        padding: 17px;
+      }
+
+      .car-info h3 {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+
+      .car-info p {
+        color: #bbbbbb;
+        font-size: 14px;
+        line-height: 1.4;
+        margin-bottom: 14px;
+      }
+
+      .car-specs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .car-specs span {
+        background-color: #222222;
+        color: #dddddd;
+        padding: 7px;
+        border-radius: 4px;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .price {
+        color: #e50914;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .card-actions {
+        display: grid;
+        gap: 8px;
+      }
+
+      .card-actions a {
+        text-align: center;
+        text-decoration: none;
+        padding: 10px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .buy {
+        background-color: #e50914;
+        color: white;
+      }
+
+      .buy:hover {
+        background-color: #b20710;
+      }
+
+      .details {
+        background-color: #333333;
+        color: white;
+      }
+
+      .details:hover {
+        background-color: #555555;
+      }
+
+      .outline {
+        background-color: transparent;
+        color: white;
+        border: 1px solid #e50914;
+      }
+
+      .outline:hover {
+        background-color: #e50914;
+      }
+
+      .banner {
+        margin: 45px 50px;
+        padding: 55px;
+        border-radius: 14px;
+        background:
+          linear-gradient(to right, #000000, rgba(0,0,0,0.35)),
+          radial-gradient(circle at 80% 40%, rgba(229,9,20,0.75), transparent 30%),
+          linear-gradient(135deg, #202020, #050505);
+      }
+
+      .banner h2 {
+        font-size: 42px;
+        margin-bottom: 15px;
+      }
+
+      .banner p {
+        color: #dddddd;
+        max-width: 580px;
+        font-size: 18px;
+        line-height: 1.5;
+        margin-bottom: 25px;
+      }
+
+      .categories {
+        padding: 50px;
+        background-color: #111111;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .category-card {
+        min-height: 260px;
+        border-radius: 12px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.3s;
+      }
+
+      .category-card:hover {
+        transform: scale(1.04);
+      }
+
+      .category-card h3 {
+        font-size: 25px;
+        margin-bottom: 8px;
+      }
+
+      .category-card p {
+        color: #cccccc;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .finance {
+        padding: 50px;
+      }
+
+      .finance-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        background-color: #181818;
+        padding: 30px;
+        border-radius: 12px;
+      }
+
+      .finance-info h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+      }
+
+      .finance-info p {
+        color: #dddddd;
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+
+      .finance-list {
+        list-style: none;
+        margin-top: 20px;
+      }
+
+      .finance-list li {
+        background-color: #222222;
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 6px;
+        color: #dddddd;
+      }
+
+      .form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .form label {
+        color: #dddddd;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .form input,
+      .form select,
+      .form textarea {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background-color: #252525;
+        color: #ffffff;
+        outline: none;
+      }
+
+      .form button {
+        padding: 13px;
+        border: none;
+        border-radius: 5px;
+        background-color: #e50914;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .form button:hover {
+        background-color: #b20710;
+      }
+
+      .reviews {
+        padding: 50px;
+        background-color: #111111;
+      }
+
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .review-card {
+        background-color: #181818;
+        padding: 24px;
+        border-radius: 12px;
+      }
+
+      .review-card h3 {
+        color: #e50914;
+        margin-bottom: 10px;
+      }
+
+      .review-card p {
+        color: #dddddd;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .stars {
+        color: #e50914;
+        font-size: 18px;
+      }
+
+      .contact {
+        padding: 50px;
+      }
+
+      .contact-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        background-color: #181818;
+        padding: 30px;
+        border-radius: 12px;
+      }
+
+      .contact-info h2 {
+        color: #e50914;
+        font-size: 32px;
+        margin-bottom: 15px;
+      }
+
+      .contact-info p {
+        color: #dddddd;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+
+      footer {
+        padding: 35px 50px;
+        background-color: #050505;
+        color: #777777;
+        text-align: center;
+      }
+
+      .footer-links {
+        margin-bottom: 14px;
+      }
+
+      .footer-links a {
+        color: #999999;
+        margin: 0 10px;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: #e50914;
+      }
+
+      @media (max-width: 1100px) {
+        .car-grid,
+        .category-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        header {
+          flex-direction: column;
+          gap: 15px;
+          background-color: #000000;
+        }
+      }
+
+      @media (max-width: 800px) {
+        header {
+          padding: 15px 20px;
+        }
+
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 12px;
+        }
+
+        nav a {
+          margin-left: 0;
+        }
+
+        .hero {
+          padding: 210px 25px 60px;
+        }
+
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        .hero p {
+          font-size: 17px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+          padding: 30px 20px;
+        }
+
+        .section,
+        .categories,
+        .finance,
+        .reviews,
+        .contact {
+          padding: 35px 20px;
+        }
+
+        .car-grid,
+        .category-grid,
+        .review-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .finance-box,
+        .contact-box {
+          grid-template-columns: 1fr;
+        }
+
+        .banner {
+          margin: 35px 20px;
+          padding: 35px 25px;
+        }
+
+        .banner h2 {
+          font-size: 30px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .car-grid,
+        .category-grid,
+        .review-grid,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 34px;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <header>
+      <div class="logo">DRIVEFLIX</div>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#financiamento">Financiamento</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="tag">Coleção premium 2026</div>
+
+        <h1>O streaming dos carros dos sonhos</h1>
+
+        <p>
+          Explore carros esportivos, elétricos, SUVs e modelos de luxo em uma experiência
+          visual moderna, escura e inspirada no estilo Netflix.
+        </p>
+
+        <div class="hero-info">
+          <span>Catálogo premium</span>
+          <span>Carros de luxo</span>
+          <span>Esportivos</span>
+          <span>Elétricos</span>
+        </div>
+
+        <div class="buttons">
+          <a href="#catalogo" class="btn btn-red">Ver catálogo</a>
+          <a href="#contato" class="btn btn-gray">Falar com consultor</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>24+</h3>
+        <p>Modelos disponíveis</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>500+</h3>
+        <p>Clientes atendidos</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>4.9</h3>
+        <p>Avaliação média</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>100%</h3>
+        <p>Experiência digital</p>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <h2 class="section-title">Catálogo de veículos</h2>
+
+      <div class="car-grid">
+
+        <div class="car-card">
+          <span class="car-badge">Esportivo</span>
+          <div class="car-image">🏎 </div>
+          <div class="car-info">
+            <h3>Thunder GT</h3>
+            <p>Esportivo agressivo, rápido e feito para quem ama performance.</p>
+
+            <div class="car-specs">
+              <span>520 cv</span>
+              <span>0-100: 3.8s</span>
+              <span>Gasolina</span>
+              <span>Automático</span>
+            </div>
+
+            <div class="price">R$ 420.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#catalogo" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">Esportivo</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Red Falcon</h3>
+            <p>Visual marcante, motor potente e acabamento premium.</p>
+
+            <div class="car-specs">
+              <span>610 cv</span>
+              <span>0-100: 3.4s</span>
+              <span>Gasolina</span>
+              <span>Automático</span>
+            </div>
+
+            <div class="price">R$ 510.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#catalogo" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">Elétrico</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Volt One</h3>
+            <p>Elétrico silencioso, moderno e com excelente autonomia.</p>
+
+            <div class="car-specs">
+              <span>420 cv</span>
+              <span>600 km</span>
+              <span>Elétrico</span>
+              <span>Autônomo</span>
+            </div>
+
+            <div class="price">R$ 360.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#categorias" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">Elétrico</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Neo Drive</h3>
+            <p>Tecnologia inteligente, autonomia elevada e design futurista.</p>
+
+            <div class="car-specs">
+              <span>480 cv</span>
+              <span>720 km</span>
+              <span>Elétrico</span>
+              <span>Autônomo</span>
+            </div>
+
+            <div class="price">R$ 440.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#categorias" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">Luxo</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Royal Sedan</h3>
+            <p>Conforto absoluto, interior sofisticado e presença executiva.</p>
+
+            <div class="car-specs">
+              <span>450 cv</span>
+              <span>V8</span>
+              <span>Híbrido</span>
+              <span>Premium</span>
+            </div>
+
+            <div class="price">R$ 850.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#categorias" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">Luxo</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Elite V12</h3>
+            <p>Exclusividade, potência e luxo em cada detalhe.</p>
+
+            <div class="car-specs">
+              <span>700 cv</span>
+              <span>V12</span>
+              <span>Gasolina</span>
+              <span>Executive</span>
+            </div>
+
+            <div class="price">R$ 1.200.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#categorias" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">SUV</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Mountain X</h3>
+            <p>SUV robusto, confortável e pronto para qualquer terreno.</p>
+
+            <div class="car-specs">
+              <span>390 cv</span>
+              <span>4x4</span>
+              <span>Diesel</span>
+              <span>7 lugares</span>
+            </div>
+
+            <div class="price">R$ 530.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#categorias" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-badge">SUV</span>
+          <div class="car-image"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf" alt="Carro"></div>
+          <div class="car-info">
+            <h3>Trail Beast</h3>
+            <p>Feito para trilhas, aventuras e viagens longas.</p>
+
+            <div class="car-specs">
+              <span>410 cv</span>
+              <span>4x4</span>
+              <span>Híbrido</span>
+              <span>Off-road</span>
+            </div>
+
+            <div class="price">R$ 480.000</div>
+
+            <div class="card-actions">
+              <a href="#contato" class="buy">Tenho interesse</a>
+              <a href="#financiamento" class="details">Simular</a>
+              <a href="#categorias" class="outline">Ver categoria</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="banner">
+      <h2>Oferta especial DRIVEFLIX</h2>
+      <p>
+        Escolha seu carro favorito e fale com um consultor para receber condições
+        exclusivas de financiamento, entrada reduzida e atendimento personalizado.
+      </p>
+      <a href="#contato" class="btn btn-red">Quero uma proposta</a>
+    </div>
+
+    <section class="categories" id="categorias">
+      <h2 class="section-title">Categorias em destaque</h2>
+
+      <div class="category-grid">
+        <div class="category-card" style="background-image:linear-gradient(to top,#000,rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');">
+          <h3>Esportivos</h3>
+          <p>Modelos potentes, rápidos e com design agressivo.</p>
+        </div>
+
+        <div class="category-card" style="background-image:linear-gradient(to top,#000,rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1560958089-b8a1929cea89');">
+          <h3>Elétricos</h3>
+          <p>Tecnologia, economia, autonomia e mobilidade inteligente.</p>
+        </div>
+
+        <div class="category-card" style="background-image:linear-gradient(to top,#000,rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1502877338535-766e1452684a');">
+          <h3>Luxo</h3>
+          <p>Conforto, exclusividade e acabamento premium.</p>
+        </div>
+
+        <div class="category-card" style="background-image:linear-gradient(to top,#000,rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b');">
+          <h3>SUVs</h3>
+          <p>Espaço, robustez e segurança para todos os caminhos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finance" id="financiamento">
+      <div class="finance-box">
+        <div class="finance-info">
+          <h2>Financiamento premium</h2>
+
+          <p>
+            A DRIVEFLIX Motors oferece uma experiência simples para quem deseja
+            escolher um carro premium e receber atendimento personalizado.
+          </p>
+
+          <p>
+            Simule sua proposta com entrada reduzida, parcelas flexíveis e condições
+            especiais para modelos selecionados.
+          </p>
+
+          <ul class="finance-list">
+            <li>Entrada facilitada</li>
+            <li>Parcelamento em até 60 meses</li>
+            <li>Atendimento com consultor especializado</li>
+            <li>Condições especiais para carros elétricos</li>
+          </ul>
+        </div>
+
+        <form class="form">
+          <label for="carro">Carro de interesse</label>
+          <select id="carro">
+            <option>Thunder GT</option>
+            <option>Red Falcon</option>
+            <option>Volt One</option>
+            <option>Neo Drive</option>
+            <option>Royal Sedan</option>
+            <option>Elite V12</option>
+            <option>Mountain X</option>
+            <option>Trail Beast</option>
+          </select>
+
+          <label for="entrada">Valor de entrada</label>
+          <input type="text" id="entrada" placeholder="Ex: R$ 50.000">
+
+          <label for="parcelas">Número de parcelas</label>
+          <select id="parcelas">
+            <option>12 meses</option>
+            <option>24 meses</option>
+            <option>36 meses</option>
+            <option>48 meses</option>
+            <option>60 meses</option>
+          </select>
+
+          <label for="nome-finance">Seu nome</label>
+          <input type="text" id="nome-finance" placeholder="Digite seu nome">
+
+          <button type="button">Solicitar simulação</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2 class="section-title">Avaliações de clientes</h2>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <h3>Marcos Silva</h3>
+          <p>
+            Excelente experiência visual. O catálogo é moderno e ficou muito fácil
+            escolher o carro ideal.
+          </p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="review-card">
+          <h3>Ana Ribeiro</h3>
+          <p>
+            Gostei muito da apresentação dos veículos e da organização das categorias.
+          </p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="review-card">
+          <h3>Lucas Martins</h3>
+          <p>
+            O estilo escuro deixou o site muito elegante e parecido com plataforma premium.
+          </p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="contact-box">
+        <div class="contact-info">
+          <h2>Fale com a DRIVEFLIX</h2>
+
+          <p>
+            Entre em contato com nossa equipe para consultar disponibilidade,
+            financiamento, modelos premium e ofertas exclusivas.
+          </p>
+
+          <p><strong>Telefone:</strong> (11) 99999-9999</p>
+          <p><strong>E-mail:</strong> contato@driveflix.com</p>
+          <p><strong>Atendimento:</strong> Segunda a sábado, das 08h às 18h</p>
+        </div>
+
+        <form class="form">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" placeholder="Seu nome">
+
+          <label for="telefone">Telefone</label>
+          <input type="text" id="telefone" placeholder="Seu telefone">
+
+          <label for="interesse">Carro de interesse</label>
+          <input type="text" id="interesse" placeholder="Ex: Thunder GT">
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem"></textarea>
+
+          <button type="button">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#financiamento">Financiamento</a>
+        <a href="#contato">Contato</a>
+      </div>
+
+      <p>DRIVEFLIX Motors © 2026 - Catálogo premium de carros</p>
+    </footer>
+
+  </body>
+  </html>
